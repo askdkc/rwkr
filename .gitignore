@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.tools/
+bin/
+web/node_modules/
+web/dist/
+*.pem
+*.key
+assignments.json
+.DS_Store
+
+# 現行サーバーのネットワーク情報・ログを含む手元の調査記録
+/*-remote-access.md

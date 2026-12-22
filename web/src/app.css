@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #fff;
+  --color-foreground: #162f4e;
+  --color-primary: #194b83;
+  --color-primary-foreground: #fff;
+  --color-muted: #eef4fa;
+  --color-muted-foreground: #566b81;
+  --color-border: #d6e1ea;
+  --color-input: #c5d1df;
+  --color-ring: #4595d8;
+  --color-card: #fff;
+  --color-card-foreground: #19324e;
+  --color-destructive: #b02d37;
+  --font-sans: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+}
+
+body { color:var(--color-foreground); background:#132f52; }
+main {
+  position:relative; isolation:isolate; min-height:100svh; overflow:hidden;
+  display:grid; grid-template-rows:auto 1fr auto; gap:32px;
+  padding:clamp(26px,5vh,68px) clamp(24px,6vw,128px);
+}
+.landscape { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+.wordmark { display:flex; gap:11px; align-items:center; font:600 31px/1.15 system-ui,sans-serif; letter-spacing:-1px; color:white; }
+.panel {
+  width:min(100%,440px); justify-self:end; align-self:center; margin-right:5vw;
+  background:#fff; border-radius:22px; box-shadow:0 24px 65px #09244638;
+  padding:clamp(30px,4vw,48px); overflow-wrap:anywhere;
+}
+.eyebrow { font:700 11px/1.6 system-ui,sans-serif; letter-spacing:.19em; color:#366996; }
+h1 { font-size:28px; font-weight:700; letter-spacing:.03em; margin:7px 0; outline:none; }
+.intro { font-size:14px; color:var(--color-muted-foreground); margin-bottom:30px; line-height:1.8; }
+.control { position:relative; }
+.control > svg, .control > button { position:absolute; top:50%; transform:translateY(-50%); color:var(--color-muted-foreground); }
+.control > svg { left:15px; pointer-events:none; }
+.control > button { right:9px; }
+input::placeholder { color:#78899b; }
+form button[type=submit] { font-weight:600; font-size:15px; letter-spacing:.04em; gap:12px; }
+form button[type=submit]:disabled { opacity:1; background:#45688c; }
+li { display:flex; gap:14px; align-items:center; padding:16px 0; border-block-start:1px solid var(--color-border); }
+.note { font-size:13px; color:var(--color-muted-foreground); }
+footer { color:white; font-size:12px; letter-spacing:.07em; text-shadow:0 1px 4px #0c244b; }
+footer span { margin-inline:10px; opacity:.55; }
+@media(max-width:850px) {
+  .panel { justify-self:center; margin:0; }
+  .wordmark { font-size:25px; }
+  footer { font-size:11px; letter-spacing:0; }
+  footer span { margin-inline:4px; }
+  main { padding:24px 18px; }
+}
+@media(max-width:420px) {
+  .panel { padding:28px 22px; }
+  .intro { font-size:13px; }
+}
